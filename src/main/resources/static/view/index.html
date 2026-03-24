@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Pro - Seus Compromissos</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Agenda Pro</span>
+            </div>
+            
+            <nav class="filters">
+                <h3>Filtros</h3>
+                <button onclick="listarTodos()" class="filter-btn active" id="btn-all">
+                    <i class="fa-solid fa-list"></i> Todos
+                </button>
+                <div class="filter-group">
+                    <label>Por Período</label>
+                    <input type="date" id="filtroInicio" title="Início">
+                    <input type="date" id="filtroFim" title="Fim">
+                    <button onclick="filtrarPorPeriodo()" class="btn-action">Filtrar</button>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Por Categoria</label>
+                    <select id="filtroCategoria" onchange="filtrarPorCategoria()">
+                        <option value="">Selecione...</option>
+                        <option value="Trabalho">Trabalho</option>
+                        <option value="Estudo">Estudo</option>
+                        <option value="Pessoal">Pessoal</option>
+                        <option value="Lazer">Lazer</option>
+                        <option value="Saúde">Saúde</option>
+                    </select>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search" placeholder="Buscar compromisso..." onkeyup="buscarLocal()">
+                </div>
+                <button class="btn-primary" onclick="abrirModal()">
+                    <i class="fa-solid fa-plus"></i> Novo Compromisso
+                </button>
+            </header>
+
+            <section class="content-body">
+                <div class="section-header">
+                    <h2 id="view-title">Todos os Compromissos</h2>
+                    <span id="count-badge" class="badge">0</span>
+                </div>
+                
+                <div id="listaCompromissos" class="compromissos-grid">
+                    <!-- Cards serão inseridos aqui via JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal para Novo/Editar Compromisso -->
+    <div id="modalCompromisso" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Novo Compromisso</h2>
+                <span class="close" onclick="fecharModal()">&times;</span>
+            </div>
+            <form id="formCompromisso" onsubmit="salvarCompromisso(event)">
+                <input type="hidden" id="compromissoId">
+                <div class="form-row">
+                    <label for="descricao">Descrição</label>
+                    <input type="text" id="descricao" required placeholder="Ex: Reunião de Planejamento">
+                </div>
+                <div class="form-row">
+                    <label for="dataHora">Data e Hora</label>
+                    <input type="datetime-local" id="dataHora" required>
+                </div>
+                <div class="form-grid">
+                    <div class="form-row">
+                        <label for="categoria">Categoria</label>
+                        <select id="categoria">
+                            <option value="Trabalho">Trabalho</option>
+                            <option value="Estudo">Estudo</option>
+                            <option value="Pessoal">Pessoal</option>
+                            <option value="Lazer">Lazer</option>
+                            <option value="Saúde">Saúde</option>
+                            <option value="Geral">Geral</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="prioridade">Prioridade</label>
+                        <select id="prioridade">
+                            <option value="Alta">Alta</option>
+                            <option value="Média" selected>Média</option>
+                            <option value="Baixa">Baixa</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="fecharModal()">Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
